@@ -16,26 +16,25 @@ export function About() {
 
   return (
     <main className="mx-auto max-w-7xl px-6 py-20">
-      <h1 className="sr-only">{t('about.title')}</h1>
-      <SectionTitle title={t('about.title')} />
+      <SectionTitle title={t('about.title')} as="h1" />
       <Button href={profile.resumeUrl} download className="mx-auto mt-8 flex w-fit">
         {t('resume.download')}
       </Button>
 
       <div className="mt-12 grid gap-8 md:grid-cols-2">
         <Card className="p-8 md:col-span-2">
-          <h3 className="flex items-center gap-3 text-2xl font-bold text-slate-900 dark:text-white">
+          <h2 className="flex items-center gap-3 text-2xl font-bold text-slate-900 dark:text-white">
             <Users /> {t('about.profile')}
-          </h3>
+          </h2>
           <p className="mt-5 text-base leading-8 text-slate-700 dark:text-slate-200">
             {t('about.profileText')}
           </p>
         </Card>
 
         <Card className="p-8">
-          <h3 className="flex items-center gap-3 text-2xl font-bold text-slate-900 dark:text-white">
+          <h2 className="flex items-center gap-3 text-2xl font-bold text-slate-900 dark:text-white">
             <Globe /> {t('about.languages')}
-          </h3>
+          </h2>
           <ul className="mt-5 space-y-3 text-base text-slate-700 dark:text-slate-200">
             <li>
               <strong>{t('language.english')}:</strong> {t('level.advanced')}
@@ -50,9 +49,9 @@ export function About() {
         </Card>
 
         <Card className="p-8">
-          <h3 className="flex items-center gap-3 text-2xl font-bold text-slate-900 dark:text-white">
+          <h2 className="flex items-center gap-3 text-2xl font-bold text-slate-900 dark:text-white">
             <Mail /> {t('about.contact')}
-          </h3>
+          </h2>
           <p className="mt-5 text-base text-slate-700 dark:text-slate-200">
             <strong>{t('about.location')}:</strong> {profile.city}
             <br />
@@ -75,7 +74,7 @@ export function About() {
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white">
                     {t(`experience.${key}.role`)}
                   </h3>
-                  <h4 className="mt-1 font-medium text-slate-700 dark:text-slate-300">{company}</h4>
+                  <p className="mt-1 font-medium text-slate-700 dark:text-slate-300">{company}</p>
                 </div>
                 <Tag variant="subtle" className="h-fit w-fit px-3 py-1">
                   {t(`experience.${key}.period`)}
@@ -114,16 +113,16 @@ export function About() {
         </h3>
         <div className="mt-6 space-y-10">
           {certificateGroups.map(({ key, items }) => (
-            <section key={key}>
-              <h4 className="text-xl font-bold text-slate-900 dark:text-white">
+            <div key={key}>
+              <p className="text-xl font-bold text-slate-900 dark:text-white">
                 {t(`certificate.${key}`)}
-              </h4>
+              </p>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 {items.map((item) => (
-                  <CredentialCard key={item.key} item={item} icon={Award} headingAs="h5" />
+                  <CredentialCard key={item.key} item={item} icon={Award} />
                 ))}
               </div>
-            </section>
+            </div>
           ))}
         </div>
 
@@ -132,13 +131,7 @@ export function About() {
         </h3>
         <div className="mt-6 grid gap-4">
           {events.map((item) => (
-            <CredentialCard
-              key={item.key}
-              item={item}
-              icon={CalendarDays}
-              headingAs="h4"
-              mutedProvider
-            />
+            <CredentialCard key={item.key} item={item} icon={CalendarDays} mutedProvider />
           ))}
         </div>
       </section>

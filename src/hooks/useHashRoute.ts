@@ -67,6 +67,10 @@ function resolveHashRoute(): RouteState {
   return { page: 'home' };
 }
 
+function getScrollBehavior(): ScrollBehavior {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+}
+
 export function useHashRoute() {
   const [route, setRoute] = useState<RouteState>(() => resolveHashRoute());
 
@@ -90,13 +94,13 @@ export function useHashRoute() {
 
     const sectionId = route.section;
     window.requestAnimationFrame(() => {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: getScrollBehavior() });
     });
   }, [route.page, route.section]);
 
   const goToSection = useCallback((id: HomeAnchor) => {
     if (window.location.hash === `#${id}`) {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById(id)?.scrollIntoView({ behavior: getScrollBehavior() });
       return;
     }
     window.location.hash = id;

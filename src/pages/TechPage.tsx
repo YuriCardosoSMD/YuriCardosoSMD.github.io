@@ -36,9 +36,6 @@ export function TechPage({ data, onViewAllTechnologies }: TechPageProps) {
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-20">
-      <h1 className="sr-only">
-        {t('nav.projects')} {data.name}
-      </h1>
       <div className="flex flex-col items-center text-center">
         <img
           src={data.icon}
@@ -48,7 +45,7 @@ export function TechPage({ data, onViewAllTechnologies }: TechPageProps) {
           className="h-16 w-16 object-contain"
         />
         <div className="mt-6">
-          <SectionTitle title={`${t('nav.projects')} ${data.name}`} />
+          <SectionTitle title={`${t('nav.projects')} ${data.name}`} as="h1" />
         </div>
         {data.intro && (
           <p className="mx-auto mt-6 max-w-2xl leading-8 text-slate-600 dark:text-slate-300">
@@ -59,9 +56,9 @@ export function TechPage({ data, onViewAllTechnologies }: TechPageProps) {
 
       {data.skills.length > 0 && (
         <section className="mt-12">
-          <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
             {t('tech.whatPracticed')}
-          </h3>
+          </h2>
           <div className="mt-5 flex flex-wrap gap-3">
             {data.skills.map((skill) => (
               <Tag key={skill} variant="subtle">
@@ -93,9 +90,9 @@ export function TechPage({ data, onViewAllTechnologies }: TechPageProps) {
 
       {data.projects.length === 0 ? (
         <Card as="div" className="mx-auto mt-12 max-w-xl p-8 text-center">
-          <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
             {t('tech.inProgressTitle')}
-          </h3>
+          </h2>
           <p className="mt-4 leading-7 text-slate-600 dark:text-slate-300">
             {t('tech.inProgressText')}
           </p>
@@ -143,9 +140,9 @@ export function TechPage({ data, onViewAllTechnologies }: TechPageProps) {
                 </div>
                 <div className="p-6 md:w-3/5">
                   <div className="flex flex-wrap items-center gap-3">
-                    <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
+                    <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
                       {t(project.title)}
-                    </h3>
+                    </h2>
                     <Tag>
                       {project.status === 'completed'
                         ? t('status.completed')
@@ -155,9 +152,9 @@ export function TechPage({ data, onViewAllTechnologies }: TechPageProps) {
                   <p className="mt-3 leading-7 text-slate-600 dark:text-slate-300">
                     {t(project.summary)}
                   </p>
-                  <h4 className="mt-5 font-bold text-slate-900 dark:text-white">
+                  <h3 className="mt-5 font-bold text-slate-900 dark:text-white">
                     {t('tech.highlights')}
-                  </h4>
+                  </h3>
                   <ul className="mt-2 list-disc space-y-1 pl-5 text-slate-600 dark:text-slate-300">
                     {project.highlights.map((highlight) => (
                       <li key={highlight}>{t(highlight)}</li>

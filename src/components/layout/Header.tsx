@@ -1,5 +1,5 @@
 import { Menu, Moon, Sun, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { profile } from '../../data/profile';
 import type { HomeAnchor } from '../../hooks/useHashRoute';
 import { supportedLanguages, useLanguage } from '../../i18n';
@@ -10,9 +10,12 @@ interface HeaderProps {
   onNavigateSection: (section: HomeAnchor) => void;
 }
 
+const MAIN_NAV_ID = 'main-navigation';
+
 export function Header({ dark, setDark, onNavigateSection }: HeaderProps) {
   const { language, setLanguage, t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   const links = [
     ['home', t('nav.home')],
@@ -20,6 +23,22 @@ export function Header({ dark, setDark, onNavigateSection }: HeaderProps) {
     ['projetos', t('nav.projects')],
     ['linguagens', t('nav.technologies')],
   ] as const;
+
+  useEffect(() => {
+    if (!menuOpen) {
+      return;
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
 
   const navigate = (target: HomeAnchor) => {
     setMenuOpen(false);
@@ -38,6 +57,7 @@ export function Header({ dark, setDark, onNavigateSection }: HeaderProps) {
         </button>
 
         <nav
+          id={MAIN_NAV_ID}
           aria-label={t('nav.main')}
           className={`${
             menuOpen ? 'flex' : 'hidden'
@@ -66,17 +86,21 @@ export function Header({ dark, setDark, onNavigateSection }: HeaderProps) {
           </button>
 
           <button
+            ref={menuButtonRef}
             type="button"
+            aria-expanded={menuOpen}
+            aria-controls={MAIN_NAV_ID}
             aria-label={menuOpen ? t('menu.close') : t('menu.open')}
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() => setMenuOpen((prev) => !prev)}
             className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 md:hidden dark:text-slate-300 dark:hover:bg-slate-800"
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
 
           <div
-            className="flex items-center rounded-lg border border-slate-300 p-1 dark:border-slate-700"
+            role="group"
             aria-label={t('language.selector')}
+            className="flex items-center rounded-lg border border-slate-300 p-1 dark:border-slate-700"
           >
             {supportedLanguages.map((option) => (
               <button

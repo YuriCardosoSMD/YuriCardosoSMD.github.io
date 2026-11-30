@@ -5,16 +5,10 @@ import type { Certificate } from '../types';
 interface CredentialCardProps {
   item: Certificate;
   icon: LucideIcon;
-  headingAs?: 'h3' | 'h4' | 'h5';
   mutedProvider?: boolean;
 }
 
-export function CredentialCard({
-  item,
-  icon: Icon,
-  headingAs: Heading = 'h4',
-  mutedProvider = false,
-}: CredentialCardProps) {
+export function CredentialCard({ item, icon: Icon, mutedProvider = false }: CredentialCardProps) {
   const { t } = useLanguage();
   const providerText = 'key' in item.provider ? t(item.provider.key) : item.provider.text;
 
@@ -22,7 +16,7 @@ export function CredentialCard({
     <>
       <Icon className="shrink-0 text-slate-900 dark:text-white" />
       <div>
-        <Heading className="font-semibold text-slate-900 dark:text-white">{t(item.name)}</Heading>
+        <p className="font-semibold text-slate-900 dark:text-white">{t(item.name)}</p>
         <p
           className={`mt-1 text-sm ${
             mutedProvider
