@@ -1231,7 +1231,17 @@ function TechPage({ data }: { data: TechPageData }) {
 
 export default function App() {
   const [page, setPage, hash, techSlug] = usePage();
-  const [dark, setDark] = useState(() => localStorage.getItem('darkMode') === 'ativado');
+  const [dark, setDarkState] = useState(() =>
+    document.documentElement.classList.contains('dark'),
+  );
+  const setDark = (nextDark: boolean) => {
+    setDarkState(nextDark);
+    try {
+      localStorage.setItem('darkMode', nextDark ? 'ativado' : 'desativado');
+    } catch {
+      // Ignore storage errors
+    }
+  };
   const [language, setLanguageState] = useState<Language>(() => {
     const storedLanguage = localStorage.getItem('language');
     return isLanguage(storedLanguage) ? storedLanguage : 'pt-BR';
@@ -1245,7 +1255,6 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
-    localStorage.setItem('darkMode', dark ? 'ativado' : 'desativado');
   }, [dark]);
 
   useEffect(() => {

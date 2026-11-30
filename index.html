@@ -3,17 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        var stored = localStorage.getItem('darkMode');
+        var isDark =
+          stored === 'ativado' ||
+          (stored !== 'desativado' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', isDark);
+      } catch (e) {}
+    </script>
     <meta name="description" content="Portfólio de Yuri Cardoso, desenvolvedor full stack focado em back-end com TypeScript e Node.js, em Fortaleza – CE." />
     <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://yuricardososmd.github.io/" />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yuricardososmd.github.io/" />
     <meta property="og:title" content="Yuri Cardoso | Desenvolvedor full stack" />
     <meta property="og:description" content="Portfólio de Yuri Cardoso, desenvolvedor full stack focado em back-end com TypeScript e Node.js." />
-    <meta property="og:image" content="/assets/foto.jpeg" />
+    <meta property="og:image" content="https://yuricardososmd.github.io/assets/foto.jpeg" />
     <meta property="og:image:alt" content="Foto de Yuri Cardoso" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Yuri Cardoso | Desenvolvedor full stack" />
     <meta name="twitter:description" content="Portfólio de Yuri Cardoso, desenvolvedor full stack focado em back-end com TypeScript e Node.js." />
-    <meta name="twitter:image" content="/assets/foto.jpeg" />
+    <meta name="twitter:image" content="https://yuricardososmd.github.io/assets/foto.jpeg" />
     <link rel="icon" type="image/png" href="/assets/icons8-portfolio-90.png" />
     <title>Yuri Cardoso | Portfólio</title>
   </head>
