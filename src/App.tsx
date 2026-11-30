@@ -22,7 +22,11 @@ function PortfolioLayout() {
       {page === 'home' && <Home />}
       {page === 'about' && <About />}
       {page === 'technology' && techPage && (
-        <TechPage data={techPage} onViewAllTechnologies={() => goToSection('linguagens')} />
+        <TechPage
+          key={techPage.slug}
+          data={techPage}
+          onViewAllTechnologies={() => goToSection('linguagens')}
+        />
       )}
       <Footer />
     </div>

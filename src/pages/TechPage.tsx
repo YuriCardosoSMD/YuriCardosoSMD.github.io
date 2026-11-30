@@ -1,5 +1,5 @@
 import { ArrowUpRight, Code2, Github, Play } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { ProjectImage } from '../components/ProjectImage';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
@@ -29,10 +29,6 @@ export function TechPage({ data, onViewAllTechnologies }: TechPageProps) {
   const currentIndex = techPages.findIndex((tech) => tech.slug === data.slug);
   const previous = currentIndex > 0 ? techPages[currentIndex - 1] : undefined;
   const next = currentIndex < techPages.length - 1 ? techPages[currentIndex + 1] : undefined;
-
-  useEffect(() => {
-    setFilter('all');
-  }, [data.slug]);
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-20">
