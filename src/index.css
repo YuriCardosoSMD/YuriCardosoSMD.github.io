@@ -3,7 +3,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --color-page: #e9edf2;
+  --color-surface: #f3f5f8;
+  --color-muted: #dde3ea;
 }
 
 html {

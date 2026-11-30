@@ -43,7 +43,7 @@ export interface TechProject {
   highlights: TranslationKey[];
   tags: TranslationKey[];
   status: 'completed' | 'in-progress';
-  image: string;
+  image?: string;
   imageMobile?: string;
   liveUrl?: string;
   repoUrl: string;

@@ -1,3 +1,14 @@
+import landingPageImg from '../assets/atividade-landingpage.png';
+import profileCardImg from '../assets/Cartao_de_Perfil_Responsivo.png';
+import htmlCssIcon from '../assets/HTMLCSSIcon.png';
+import jsTsIcon from '../assets/JsTsIcon.png';
+import nodeIcon from '../assets/Node.js.png';
+import postgresIcon from '../assets/PostgreSQL.png';
+import pythonIcon from '../assets/PythonIcon.png';
+import reactIcon from '../assets/React.png';
+import blogImg from '../assets/site-blog.png';
+import googleCloneImg from '../assets/site-clonedesite.png';
+import photographyImg from '../assets/site-fotografia.png';
 import type { TechPageData } from '../types';
 import { demoRepo, demoUrl } from './projects';
 
@@ -5,7 +16,7 @@ export const techPages: TechPageData[] = [
   {
     slug: 'html-css',
     name: 'HTML + CSS',
-    icon: '/assets/HTMLCSSIcon.png',
+    icon: htmlCssIcon,
     intro: 'tech.html.intro',
     skills: [
       'tech.html.skill.semantic',
@@ -26,7 +37,7 @@ export const techPages: TechPageData[] = [
         ],
         tags: ['tag.flex', 'tag.responsive', 'tag.semantic'],
         status: 'completed',
-        image: '/assets/Cartao_de_Perfil_Responsivo.png',
+        image: profileCardImg,
         repoUrl: 'https://github.com/YuriCardosoSMD/Cartao_de_Perfil_Responsivo_Treino-HTML_CSS',
       },
       {
@@ -40,7 +51,7 @@ export const techPages: TechPageData[] = [
         ],
         tags: ['tag.scss', 'tag.animations', 'tag.responsive'],
         status: 'completed',
-        image: '/assets/atividade-landingpage.png',
+        image: landingPageImg,
         liveUrl: demoUrl('atividade-landingpage'),
         repoUrl: demoRepo('atividade-landingpage'),
       },
@@ -55,7 +66,7 @@ export const techPages: TechPageData[] = [
         ],
         tags: ['tag.dom', 'tag.events', 'tag.responsive'],
         status: 'completed',
-        image: '/assets/site-clonedesite.png',
+        image: googleCloneImg,
         liveUrl: demoUrl('site-clonedesite'),
         repoUrl: demoRepo('site-clonedesite'),
       },
@@ -70,7 +81,7 @@ export const techPages: TechPageData[] = [
         ],
         tags: ['tag.html', 'tag.css', 'tag.responsive'],
         status: 'completed',
-        image: '/assets/site-fotografia.png',
+        image: photographyImg,
         liveUrl: demoUrl('site-fotografia'),
         repoUrl: demoRepo('site-fotografia'),
       },
@@ -85,7 +96,7 @@ export const techPages: TechPageData[] = [
         ],
         tags: ['tag.html', 'tag.css', 'tag.darkMode'],
         status: 'completed',
-        image: '/assets/site-blog.png',
+        image: blogImg,
         liveUrl: demoUrl('site-blog'),
         repoUrl: demoRepo('site-blog'),
       },
@@ -94,7 +105,7 @@ export const techPages: TechPageData[] = [
   {
     slug: 'typescript-javascript',
     name: 'TypeScript + JavaScript',
-    icon: '/assets/JsTsIcon.png',
+    icon: jsTsIcon,
     intro: 'tech.ts.intro',
     skills: [
       'tech.ts.skill.dom',
@@ -114,7 +125,7 @@ export const techPages: TechPageData[] = [
         ],
         tags: ['tag.dom', 'tag.api', 'tag.async'],
         status: 'completed',
-        image: '/assets/conversor-de-moedas.png',
+        // TODO(yuri): adicionar imagem conversor-de-moedas.png em src/assets/ e importar aqui
         liveUrl: demoUrl('conversor-de-moedas'),
         repoUrl: demoRepo('conversor-de-moedas'),
       },
@@ -129,7 +140,7 @@ export const techPages: TechPageData[] = [
         ],
         tags: ['tag.api', 'tag.async', 'tag.dom'],
         status: 'completed',
-        image: '/assets/site-climetempoapi.png',
+        // TODO(yuri): adicionar imagem site-climetempoapi.png em src/assets/ e importar aqui
         liveUrl: demoUrl('site-climetempoapi'),
         repoUrl: demoRepo('site-climetempoapi'),
       },
@@ -144,7 +155,7 @@ export const techPages: TechPageData[] = [
         ],
         tags: ['tag.dom', 'tag.responsive', 'tag.js'],
         status: 'completed',
-        image: '/assets/site-dashboard.png',
+        // TODO(yuri): adicionar imagem site-dashboard.png em src/assets/ e importar aqui
         liveUrl: demoUrl('site-dashboard'),
         repoUrl: demoRepo('site-dashboard'),
       },
@@ -154,7 +165,7 @@ export const techPages: TechPageData[] = [
   {
     slug: 'react',
     name: 'React',
-    icon: '/assets/React.png',
+    icon: reactIcon,
     skills: [],
     projects: [],
     status: 'coming-soon',
@@ -162,7 +173,7 @@ export const techPages: TechPageData[] = [
   {
     slug: 'nodejs',
     name: 'Node.js',
-    icon: '/assets/Node.js.png',
+    icon: nodeIcon,
     skills: [],
     projects: [],
     status: 'coming-soon',
@@ -170,7 +181,7 @@ export const techPages: TechPageData[] = [
   {
     slug: 'python',
     name: 'Python',
-    icon: '/assets/PythonIcon.png',
+    icon: pythonIcon,
     skills: [],
     projects: [],
     status: 'coming-soon',
@@ -178,7 +189,7 @@ export const techPages: TechPageData[] = [
   {
     slug: 'sql-postgresql',
     name: 'SQL / PostgreSQL',
-    icon: '/assets/PostgreSQL.png',
+    icon: postgresIcon,
     skills: [],
     projects: [],
     status: 'coming-soon',

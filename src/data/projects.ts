@@ -1,4 +1,9 @@
 import { Code2, Database, Globe, Palette } from 'lucide-react';
+import estoqueImg from '../assets/projeto-estoque.png';
+import mandacaruImg from '../assets/projeto-mandacaru.png';
+import siteEventoImg from '../assets/site-evento.png';
+import siteJogoImg from '../assets/site-jogo.png';
+import siteQuizImg from '../assets/site-quiz.png';
 import type { ProjectItem } from '../types';
 import { profile } from './profile';
 
@@ -13,7 +18,7 @@ export const mainProjects: ProjectItem[] = [
     description: 'project.stock.description',
     technologies: ['tag.js', 'tag.nodejs', 'tag.database'],
     icon: Database,
-    image: '/assets/projeto-estoque.png',
+    image: estoqueImg,
     alt: 'alt.stock',
     repo: 'https://github.com/Equipe-Simplificando/sistema-de-estoque.git',
     featured: true,
@@ -25,7 +30,7 @@ export const mainProjects: ProjectItem[] = [
     description: 'project.mandacaru.description',
     technologies: ['tag.html', 'tag.css', 'tag.js'],
     icon: Globe,
-    image: '/assets/projeto-mandacaru.png',
+    image: mandacaruImg,
     alt: 'alt.mandacaru',
     repo: 'https://github.com/YuriCardosoSMD/DIGinterfacecompleta.git',
   },
@@ -36,7 +41,7 @@ export const mainProjects: ProjectItem[] = [
     description: 'project.memoryGame.description',
     technologies: ['tag.html', 'tag.css', 'tag.js'],
     icon: Code2,
-    image: '/assets/site-jogo.png',
+    image: siteJogoImg,
     alt: 'project.memoryGame.alt',
     repo: demoRepo('site-jogo'),
     demoUrl: demoUrl('site-jogo'),
@@ -48,7 +53,7 @@ export const mainProjects: ProjectItem[] = [
     description: 'project.quiz.description',
     technologies: ['tag.html', 'tag.css', 'tag.js'],
     icon: Palette,
-    image: '/assets/site-quiz.png',
+    image: siteQuizImg,
     alt: 'project.quiz.alt',
     repo: demoRepo('site-quiz'),
     demoUrl: demoUrl('site-quiz'),
@@ -60,7 +65,7 @@ export const mainProjects: ProjectItem[] = [
     description: 'project.event.description',
     technologies: ['tag.html', 'tag.css', 'tag.js'],
     icon: Globe,
-    image: '/assets/site-evento.png',
+    image: siteEventoImg,
     alt: 'project.event.alt',
     repo: demoRepo('site-evento'),
     demoUrl: demoUrl('site-evento'),
