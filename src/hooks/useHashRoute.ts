@@ -11,12 +11,20 @@ interface RouteState {
   slug?: string;
 }
 
+const LEGACY_TECH_SLUGS: Record<string, string> = {
+  'typescript-javascript': 'javascript',
+};
+
 function isHomeAnchor(value: string): value is HomeAnchor {
   return (homeAnchors as readonly string[]).includes(value);
 }
 
 function isValidTechSlug(slug: string): boolean {
   return techPages.some((tech) => tech.slug === slug);
+}
+
+function normalizeTechSlug(slug: string): string {
+  return LEGACY_TECH_SLUGS[slug] ?? slug;
 }
 
 function resolveHashRoute(): RouteState {
@@ -33,7 +41,7 @@ function resolveHashRoute(): RouteState {
   }
 
   if (rawHash.startsWith('tecnologia/')) {
-    const slug = rawHash.slice('tecnologia/'.length);
+    const slug = normalizeTechSlug(rawHash.slice('tecnologia/'.length));
     if (isValidTechSlug(slug)) {
       window.history.replaceState(null, '', `#/tecnologia/${slug}`);
       return { page: 'technology', slug };
@@ -47,8 +55,12 @@ function resolveHashRoute(): RouteState {
   }
 
   if (rawHash.startsWith('/tecnologia/')) {
-    const slug = rawHash.slice('/tecnologia/'.length);
+    const rawSlug = rawHash.slice('/tecnologia/'.length);
+    const slug = normalizeTechSlug(rawSlug);
     if (isValidTechSlug(slug)) {
+      if (slug !== rawSlug) {
+        window.history.replaceState(null, '', `#/tecnologia/${slug}`);
+      }
       return { page: 'technology', slug };
     }
     window.history.replaceState(null, '', window.location.pathname + window.location.search);

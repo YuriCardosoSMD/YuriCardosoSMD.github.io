@@ -4,6 +4,7 @@ import htmlCssIcon from '../assets/HTMLCSSIcon.png';
 import jsTsIcon from '../assets/JsTsIcon.png';
 import nodeIcon from '../assets/Node.js.png';
 import postgresIcon from '../assets/PostgreSQL.png';
+import estoqueImg from '../assets/projeto-estoque.png';
 import pythonIcon from '../assets/PythonIcon.png';
 import reactIcon from '../assets/React.png';
 import blogImg from '../assets/site-blog.png';
@@ -11,6 +12,12 @@ import googleCloneImg from '../assets/site-clonedesite.png';
 import photographyImg from '../assets/site-fotografia.png';
 import type { TechPageData } from '../types';
 import { demoRepo, demoUrl } from './projects';
+
+export interface StudyingTechnology {
+  slug: string;
+  name: string;
+  icon: string;
+}
 
 export const techPages: TechPageData[] = [
   {
@@ -103,17 +110,32 @@ export const techPages: TechPageData[] = [
     ],
   },
   {
-    slug: 'typescript-javascript',
-    name: 'TypeScript + JavaScript',
+    slug: 'javascript',
+    name: 'JavaScript',
     icon: jsTsIcon,
-    intro: 'tech.ts.intro',
+    intro: 'tech.js.intro',
     skills: [
       'tech.ts.skill.dom',
       'tech.ts.skill.events',
       'tech.ts.skill.api',
       'tech.ts.skill.storage',
     ],
+    status: 'completed',
     projects: [
+      {
+        key: 'stock',
+        title: 'project.stock.title',
+        summary: 'project.stock.description',
+        highlights: [
+          'project.stock.highlight.1',
+          'project.stock.highlight.2',
+          'project.stock.highlight.3',
+        ],
+        tags: ['tag.js', 'tag.firebase', 'tag.qrcode'],
+        status: 'completed',
+        image: estoqueImg,
+        repoUrl: 'https://github.com/Equipe-Simplificando/sistema-de-estoque',
+      },
       {
         key: 'currency',
         title: 'project.currency.title',
@@ -160,38 +182,41 @@ export const techPages: TechPageData[] = [
         repoUrl: demoRepo('site-dashboard'),
       },
     ],
-    status: 'completed',
   },
   {
     slug: 'react',
     name: 'React',
     icon: reactIcon,
-    skills: [],
-    projects: [],
-    status: 'coming-soon',
+    intro: 'tech.react.intro',
+    skills: [
+      'tech.react.skill.components',
+      'tech.react.skill.hooks',
+      'tech.react.skill.typescript',
+      'tech.react.skill.tailwind',
+    ],
+    status: 'completed',
+    projects: [
+      {
+        key: 'portfolio',
+        title: 'project.portfolio.title',
+        summary: 'project.portfolio.description',
+        highlights: [
+          'project.portfolio.highlight.1',
+          'project.portfolio.highlight.2',
+          'project.portfolio.highlight.3',
+        ],
+        tags: ['tag.react', 'tag.typescript', 'tag.tailwind'],
+        status: 'completed',
+        // TODO(yuri): adicionar captura de tela do portfólio em src/assets/ e importar aqui
+        liveUrl: 'https://yuricardososmd.github.io',
+        repoUrl: 'https://github.com/YuriCardosoSMD/YuriCardosoSMD.github.io',
+      },
+    ],
   },
-  {
-    slug: 'nodejs',
-    name: 'Node.js',
-    icon: nodeIcon,
-    skills: [],
-    projects: [],
-    status: 'coming-soon',
-  },
-  {
-    slug: 'python',
-    name: 'Python',
-    icon: pythonIcon,
-    skills: [],
-    projects: [],
-    status: 'coming-soon',
-  },
-  {
-    slug: 'sql-postgresql',
-    name: 'SQL / PostgreSQL',
-    icon: postgresIcon,
-    skills: [],
-    projects: [],
-    status: 'coming-soon',
-  },
+];
+
+export const studyingTechnologies: StudyingTechnology[] = [
+  { slug: 'nodejs', name: 'Node.js', icon: nodeIcon },
+  { slug: 'python', name: 'Python', icon: pythonIcon },
+  { slug: 'sql-postgresql', name: 'SQL / PostgreSQL', icon: postgresIcon },
 ];

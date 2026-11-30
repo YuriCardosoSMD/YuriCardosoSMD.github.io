@@ -33,6 +33,7 @@ export const ptBR = {
   'technologies.description':
     'Tecnologias que uso no desenvolvimento web, do front-end ao banco de dados. Clique em uma delas para ver os projetos feitos com ela.',
   'technologies.comingSoon': 'Em breve · estudos em andamento',
+  'technologies.studying': 'Em estudo atualmente',
   'technologies.projectCount': 'projeto(s)',
   'about.title': 'Mais sobre mim',
   'about.profile': 'Perfil & Atuação Atual',
@@ -58,12 +59,18 @@ export const ptBR = {
   'tech.next': 'Próxima →',
   'tech.highlights': 'Destaques',
   'tech.filter.all': 'Todos',
-  'tech.ts.intro':
-    'Projetos práticos em JavaScript para manipular interfaces, responder a eventos e consumir APIs.',
+  'tech.js.intro':
+    'Projetos práticos em JavaScript para manipular interfaces, responder a eventos e integrar APIs e banco de dados em nuvem.',
   'tech.ts.skill.dom': 'Manipulação do DOM',
   'tech.ts.skill.events': 'Eventos',
   'tech.ts.skill.api': 'Consumo de API com fetch',
-  'tech.ts.skill.storage': 'localStorage',
+  'tech.ts.skill.storage': 'localStorage e Firestore',
+  'tech.react.intro':
+    'Aplicações desenvolvidas com React e TypeScript, com foco em componentização, tipagem estática e organização de estado.',
+  'tech.react.skill.components': 'Componentização',
+  'tech.react.skill.hooks': 'Hooks customizados e Context API',
+  'tech.react.skill.typescript': 'TypeScript',
+  'tech.react.skill.tailwind': 'Tailwind CSS',
   'footer.rights': 'Todos os Direitos Reservados',
   'social.email': 'E-mail',
   'language.selector': 'Selecionar idioma',
@@ -87,21 +94,36 @@ export const ptBR = {
   'language.french': 'Francês',
   'project.stock.title': 'Sistema de Estoque',
   'project.stock.description':
-    'Aplicação para gerenciamento de estoque, com foco em uma rotina de back-end organizada e persistência de dados.',
+    'Sistema web desenvolvido na disciplina de Projeto Integrado (UFC) para o Instituto Robótica Sustentável, com controle de estoque em tempo real, reserva de materiais por projeto e geração e leitura de etiquetas com QR Code. Fui responsável pelo back-end serverless e pela modelagem e integração do banco de dados no Firebase Firestore, além de auxiliar no front-end.',
+  'project.stock.highlight.1':
+    'Modelagem de dados e sincronização em tempo real com Firebase Firestore',
+  'project.stock.highlight.2': 'Geração de etiquetas e leitura de QR Code pela câmera',
+  'project.stock.highlight.3':
+    'Gestão de projetos com reserva e devolução automática de materiais ao estoque',
   'project.mandacaru.title': 'Mandacaru Games',
-  'project.mandacaru.description': 'Projeto de interface para jogos digitais.',
-  'project.memoryGame.title': 'site-jogo',
+  'project.mandacaru.description':
+    'Projeto de estudo da disciplina de Design de Interfaces Gráficas (UFC) em que atuei como desenvolvedor aplicando os conceitos da disciplina no site de uma produtora fictícia de jogos. Reúne três telas: página inicial com vitrine de jogos, formulário de cadastro de usuários (com validações em tempo real, busca de CEP e upload de foto) e listagem paginada de usuários.',
+  'project.memoryGame.title': 'Jogo da Memória Pop',
   'project.memoryGame.description':
     'Jogo da memória com cantores pop, login validado, cronômetro e partidas com pares sorteados.',
   'project.memoryGame.alt': 'Tela do jogo da memória com cantores pop',
-  'project.quiz.title': 'site-quiz',
+  'project.quiz.title': 'Quiz de Trilhas de Jogos',
   'project.quiz.description':
     'Quiz musical em que ouço trechos de trilhas sonoras e escolho a qual jogo pertencem.',
   'project.quiz.alt': 'Tela do quiz musical',
-  'project.event.title': 'site-evento',
+  'project.event.title': 'Página de Evento Musical (aespa)',
   'project.event.description':
     'Página de evento com cabeçalho fixo durante a rolagem e menu para telas pequenas.',
   'project.event.alt': 'Tela da página de evento',
+  'project.portfolio.title': 'Portfólio Pessoal',
+  'project.portfolio.description':
+    'Portfólio bilíngue (pt-BR e en-US) com alternância de tema claro/escuro, roteamento por hash e páginas dedicadas por tecnologia, construído com React, TypeScript, Vite e Tailwind CSS.',
+  'project.portfolio.highlight.1':
+    'Internacionalização (pt-BR/en-US) com paridade de chaves validada em compilação',
+  'project.portfolio.highlight.2':
+    'Arquitetura modular em componentes reutilizáveis, páginas e hooks customizados',
+  'project.portfolio.highlight.3':
+    'Tema claro e escuro persistente sem flash no carregamento e deploy via GitHub Actions',
   'project.profileCard.title': 'Cartão de Perfil Responsivo',
   'project.landingpage.title': 'Landing page Pocket Script',
   'project.landingpage.description':
@@ -151,8 +173,13 @@ export const ptBR = {
   'tag.api': 'API',
   'tag.async': 'async-await',
   'tag.js': 'JavaScript',
+  'tag.typescript': 'TypeScript',
+  'tag.react': 'React',
+  'tag.tailwind': 'Tailwind CSS',
   'tag.nodejs': 'Node.js',
   'tag.database': 'Banco de dados',
+  'tag.firebase': 'Firebase / Firestore',
+  'tag.qrcode': 'QR Code',
   'tag.responsive': 'Responsivo',
   'tag.scss': 'SCSS',
   'tag.animations': 'Animações',

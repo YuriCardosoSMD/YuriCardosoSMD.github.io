@@ -35,6 +35,7 @@ export const enUS = {
   'technologies.description':
     'Technologies I use for web development, from front-end to databases. Select one to see the projects built with it.',
   'technologies.comingSoon': 'Coming soon · studies in progress',
+  'technologies.studying': 'Currently studying',
   'technologies.projectCount': 'project(s)',
   'about.title': 'More About Me',
   'about.profile': 'Profile & Current Role',
@@ -60,12 +61,18 @@ export const enUS = {
   'tech.next': 'Next →',
   'tech.highlights': 'Highlights',
   'tech.filter.all': 'All',
-  'tech.ts.intro':
-    'Practical JavaScript projects for manipulating interfaces, handling events, and consuming APIs.',
+  'tech.js.intro':
+    'Practical JavaScript projects for manipulating interfaces, handling events, and integrating APIs and cloud databases.',
   'tech.ts.skill.dom': 'DOM manipulation',
   'tech.ts.skill.events': 'Events',
   'tech.ts.skill.api': 'API consumption with fetch',
-  'tech.ts.skill.storage': 'localStorage',
+  'tech.ts.skill.storage': 'localStorage and Firestore',
+  'tech.react.intro':
+    'Applications built with React and TypeScript, focusing on componentization, static typing, and state organization.',
+  'tech.react.skill.components': 'Componentization',
+  'tech.react.skill.hooks': 'Custom Hooks and Context API',
+  'tech.react.skill.typescript': 'TypeScript',
+  'tech.react.skill.tailwind': 'Tailwind CSS',
   'footer.rights': 'All Rights Reserved',
   'social.email': 'Email',
   'language.selector': 'Select language',
@@ -89,21 +96,36 @@ export const enUS = {
   'language.french': 'French',
   'project.stock.title': 'Stock Management System',
   'project.stock.description':
-    'An inventory management application focused on an organized back-end workflow and data persistence.',
+    'Web system built in the Integrated Project course (UFC) for Instituto Robótica Sustentável, featuring real-time inventory tracking, project material allocation, and QR Code label generation and scanning. I was responsible for the serverless back-end and Firebase Firestore data modeling and integration, while also contributing to the front-end.',
+  'project.stock.highlight.1':
+    'Data modeling and real-time synchronization with Firebase Firestore',
+  'project.stock.highlight.2': 'Label generation and camera-based QR Code scanning',
+  'project.stock.highlight.3':
+    'Project management with material reservation and automatic stock return',
   'project.mandacaru.title': 'Mandacaru Games',
-  'project.mandacaru.description': 'Interface project for digital games.',
-  'project.memoryGame.title': 'site-jogo',
+  'project.mandacaru.description':
+    'Study project for the Graphical User Interface Design course (UFC), where I worked as a developer applying interface design concepts to a fictional game studio website. Includes three screens: a home page with a game showcase, a user registration form (with real-time validation, postal code lookup, and photo upload), and a paginated user listing.',
+  'project.memoryGame.title': 'Pop Music Memory Game',
   'project.memoryGame.description':
     'A memory game with pop singers, validated login, a timer, and randomized pairs in each round.',
   'project.memoryGame.alt': 'Memory game screen with pop singers',
-  'project.quiz.title': 'site-quiz',
+  'project.quiz.title': 'Game Soundtrack Quiz',
   'project.quiz.description':
     'A music quiz where I listen to soundtrack excerpts and choose which game they belong to.',
   'project.quiz.alt': 'Music quiz screen',
-  'project.event.title': 'site-evento',
+  'project.event.title': 'Music Event Page (aespa)',
   'project.event.description':
     'An event page with a sticky header while scrolling and a mobile menu.',
   'project.event.alt': 'Event page screen',
+  'project.portfolio.title': 'Personal Portfolio',
+  'project.portfolio.description':
+    'Bilingual portfolio (pt-BR and en-US) featuring light/dark theme switching, hash-based routing, and dedicated technology pages, built with React, TypeScript, Vite, and Tailwind CSS.',
+  'project.portfolio.highlight.1':
+    'Internationalization (pt-BR/en-US) with compile-time translation key parity',
+  'project.portfolio.highlight.2':
+    'Modular architecture with reusable components, pages, and custom hooks',
+  'project.portfolio.highlight.3':
+    'Persistent light and dark theme without load flash and automated GitHub Actions deploy',
   'project.profileCard.title': 'Responsive Profile Card',
   'project.landingpage.title': 'Pocket Script landing page',
   'project.landingpage.description':
@@ -153,8 +175,13 @@ export const enUS = {
   'tag.api': 'API',
   'tag.async': 'async-await',
   'tag.js': 'JavaScript',
+  'tag.typescript': 'TypeScript',
+  'tag.react': 'React',
+  'tag.tailwind': 'Tailwind CSS',
   'tag.nodejs': 'Node.js',
   'tag.database': 'Database',
+  'tag.firebase': 'Firebase / Firestore',
+  'tag.qrcode': 'QR Code',
   'tag.responsive': 'Responsive',
   'tag.scss': 'SCSS',
   'tag.animations': 'Animations',

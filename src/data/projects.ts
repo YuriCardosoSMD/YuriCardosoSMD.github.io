@@ -16,11 +16,11 @@ export const mainProjects: ProjectItem[] = [
     status: 'active',
     title: 'project.stock.title',
     description: 'project.stock.description',
-    technologies: ['tag.js', 'tag.nodejs', 'tag.database'],
+    technologies: ['tag.js', 'tag.firebase', 'tag.qrcode'],
     icon: Database,
     image: estoqueImg,
     alt: 'alt.stock',
-    repo: 'https://github.com/Equipe-Simplificando/sistema-de-estoque.git',
+    repo: 'https://github.com/Equipe-Simplificando/sistema-de-estoque',
     featured: true,
   },
   {
@@ -32,7 +32,7 @@ export const mainProjects: ProjectItem[] = [
     icon: Globe,
     image: mandacaruImg,
     alt: 'alt.mandacaru',
-    repo: 'https://github.com/YuriCardosoSMD/DIGinterfacecompleta.git',
+    repo: 'https://github.com/YuriCardosoSMD/DIG_Interface_Completa',
   },
   {
     key: 'memoryGame',
