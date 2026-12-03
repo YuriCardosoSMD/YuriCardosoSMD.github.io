@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e9edf2" />
     <script>
       try {
         var stored = localStorage.getItem('darkMode');
@@ -10,12 +11,18 @@
           stored === 'ativado' ||
           (stored !== 'desativado' && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.toggle('dark', isDark);
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) {
+          themeMeta.setAttribute('content', isDark ? '#020617' : '#e9edf2');
+        }
       } catch (e) {}
     </script>
     <meta name="description" content="Portfólio de Yuri Cardoso, desenvolvedor full stack focado em back-end com TypeScript e Node.js, em Fortaleza – CE." />
-    <meta name="theme-color" content="#0f172a" />
     <link rel="canonical" href="https://yuricardososmd.github.io/" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Yuri Cardoso" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:url" content="https://yuricardososmd.github.io/" />
     <meta property="og:title" content="Yuri Cardoso | Desenvolvedor full stack" />
     <meta property="og:description" content="Portfólio de Yuri Cardoso, desenvolvedor full stack focado em back-end com TypeScript e Node.js." />
@@ -27,6 +34,26 @@
     <meta name="twitter:image" content="https://yuricardososmd.github.io/assets/foto.jpeg" />
     <link rel="icon" type="image/png" href="/assets/icons8-portfolio-90.png" />
     <title>Yuri Cardoso | Portfólio</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Yuri Cardoso",
+        "url": "https://yuricardososmd.github.io/",
+        "email": "mailto:yu.cardoso10@gmail.com",
+        "jobTitle": "Desenvolvedor Full Stack",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Fortaleza",
+          "addressRegion": "CE",
+          "addressCountry": "BR"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/yuri-da-silva-cardoso-515886215/",
+          "https://github.com/YuriCardosoSMD"
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

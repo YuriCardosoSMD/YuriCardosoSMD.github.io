@@ -1,5 +1,4 @@
 import { ArrowUpRight } from 'lucide-react';
-import profilePhoto from '../../assets/foto.jpeg';
 import { Button } from '../../components/ui/Button';
 import { SectionTitle } from '../../components/ui/SectionTitle';
 import { profile } from '../../data/profile';
@@ -26,7 +25,7 @@ export function AboutSummary() {
             {t('home.summaryTwo')}
           </p>
           <Button href="#/sobre" className="mt-8">
-            {t('home.readMore')} <ArrowUpRight size={18} />
+            {t('home.readMore')} <ArrowUpRight size={18} aria-hidden="true" />
           </Button>
           <div className="mt-6 flex flex-wrap gap-4 text-sm font-bold">
             <a href={`mailto:${profile.email}`} className="hover:underline">
@@ -44,12 +43,13 @@ export function AboutSummary() {
         </div>
 
         <img
-          src={profilePhoto}
+          src="/assets/foto.jpeg"
           alt={t('alt.profile')}
-          width={640}
+          width={480}
           height={640}
           loading="lazy"
-          className="mx-auto w-full max-w-sm rounded-3xl object-cover shadow-2xl"
+          decoding="async"
+          className="mx-auto aspect-[3/4] w-full max-w-sm rounded-3xl object-cover shadow-2xl"
         />
       </div>
     </section>

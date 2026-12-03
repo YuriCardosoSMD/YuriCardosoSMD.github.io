@@ -1,15 +1,15 @@
-import landingPageImg from '../assets/atividade-landingpage.png';
-import profileCardImg from '../assets/Cartao_de_Perfil_Responsivo.png';
+import landingPageImg from '../assets/atividade-landingpage.webp';
+import profileCardImg from '../assets/Cartao_de_Perfil_Responsivo.webp';
 import htmlCssIcon from '../assets/HTMLCSSIcon.png';
 import jsTsIcon from '../assets/JsTsIcon.png';
 import nodeIcon from '../assets/Node.js.png';
 import postgresIcon from '../assets/PostgreSQL.png';
-import estoqueImg from '../assets/projeto-estoque.png';
+import estoqueImg from '../assets/projeto-estoque.webp';
 import pythonIcon from '../assets/PythonIcon.png';
 import reactIcon from '../assets/React.png';
-import blogImg from '../assets/site-blog.png';
-import googleCloneImg from '../assets/site-clonedesite.png';
-import photographyImg from '../assets/site-fotografia.png';
+import blogImg from '../assets/site-blog.webp';
+import googleCloneImg from '../assets/site-clonedesite.webp';
+import photographyImg from '../assets/site-fotografia.webp';
 import type { TechPageData } from '../types';
 import { demoRepo, demoUrl } from './projects';
 

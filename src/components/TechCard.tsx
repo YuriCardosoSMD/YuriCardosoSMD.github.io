@@ -9,11 +9,8 @@ export function TechCard({ tech }: TechCardProps) {
   const { t } = useLanguage();
 
   return (
-    <button
-      type="button"
-      onClick={() => {
-        window.location.hash = `/tecnologia/${tech.slug}`;
-      }}
+    <a
+      href={`#/tecnologia/${tech.slug}`}
       className={`group flex h-full flex-col overflow-hidden rounded-2xl border bg-surface text-left shadow-sm transition hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:border-slate-900 hover:shadow-md dark:bg-slate-950 dark:hover:border-slate-600 ${
         tech.status === 'coming-soon'
           ? 'border-slate-300/70 opacity-75 dark:border-slate-800/70'
@@ -27,6 +24,7 @@ export function TechCard({ tech }: TechCardProps) {
           width={96}
           height={96}
           loading="lazy"
+          decoding="async"
           className="h-24 w-24 object-contain transition group-hover:scale-110"
         />
       </div>
@@ -38,6 +36,6 @@ export function TechCard({ tech }: TechCardProps) {
             : `${tech.projects.length} ${t('technologies.projectCount')}`}
         </span>
       </div>
-    </button>
+    </a>
   );
 }

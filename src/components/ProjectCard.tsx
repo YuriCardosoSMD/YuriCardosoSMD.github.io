@@ -27,6 +27,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <div className="flex h-48 items-center justify-center bg-surface dark:bg-slate-800">
           <Icon
             size={48}
+            aria-hidden="true"
             className="text-slate-900 transition group-hover:scale-110 dark:text-white"
           />
         </div>
@@ -56,7 +57,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 size="sm"
                 aria-label={`${t(title)} - ${t('projects.demo')}`}
               >
-                {t('projects.demo')} <Play size={16} />
+                {t('projects.demo')} <Play size={16} aria-hidden="true" />
               </Button>
             )}
             <Button
@@ -65,9 +66,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
               rel="noopener noreferrer"
               variant="secondary"
               size="sm"
-              aria-label={`${t(title)} - ${t('projects.code')}`}
+              aria-label={`${t(title)} - ${demoUrl ? t('projects.code') : t('projects.repository')}`}
             >
-              {demoUrl ? t('projects.code') : t('projects.repository')} <Code2 size={16} />
+              {demoUrl ? t('projects.code') : t('projects.repository')}{' '}
+              <Code2 size={16} aria-hidden="true" />
             </Button>
           </div>
         )}

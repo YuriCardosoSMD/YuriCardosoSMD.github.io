@@ -31,7 +31,7 @@ export function TechPage({ data, onViewAllTechnologies }: TechPageProps) {
   const next = currentIndex < techPages.length - 1 ? techPages[currentIndex + 1] : undefined;
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-20">
+    <main id="main-content" tabIndex={-1} className="mx-auto max-w-6xl px-6 py-20">
       <div className="flex flex-col items-center text-center">
         <img
           src={data.icon}
@@ -66,11 +66,16 @@ export function TechPage({ data, onViewAllTechnologies }: TechPageProps) {
       )}
 
       {data.projects.length >= 4 && (
-        <div className="mt-12 flex flex-wrap justify-center gap-3">
+        <div
+          role="group"
+          aria-label={t('tech.filter.label')}
+          className="mt-12 flex flex-wrap justify-center gap-3"
+        >
           {filterOptions.map((value) => (
             <button
               key={value}
               type="button"
+              aria-pressed={filter === value}
               onClick={() => setFilter(value)}
               className={`rounded-full px-4 py-2 text-sm font-bold transition ${
                 filter === value
@@ -99,7 +104,7 @@ export function TechPage({ data, onViewAllTechnologies }: TechPageProps) {
               rel="noopener noreferrer"
               className="mt-6"
             >
-              {t('projects.repository')} <ArrowUpRight size={18} />
+              {t('projects.repository')} <ArrowUpRight size={18} aria-hidden="true" />
             </Button>
           ) : (
             <Button
@@ -109,7 +114,7 @@ export function TechPage({ data, onViewAllTechnologies }: TechPageProps) {
               variant="secondary"
               className="mt-6"
             >
-              {t('tech.github')} <Github size={18} />
+              {t('tech.github')} <Github size={18} aria-hidden="true" />
             </Button>
           )}
         </Card>
@@ -129,7 +134,7 @@ export function TechPage({ data, onViewAllTechnologies }: TechPageProps) {
                     <ProjectImage
                       key={`${project.key}-mobile`}
                       src={project.imageMobile}
-                      alt={`${t(project.title)} mobile view`}
+                      alt={`${t(project.title)} - ${t('alt.mobileView')}`}
                       className="h-40 w-auto object-contain"
                     />
                   )}
@@ -167,9 +172,10 @@ export function TechPage({ data, onViewAllTechnologies }: TechPageProps) {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label={`${t(project.title)} - ${t('projects.demo')}`}
                         className="px-5"
                       >
-                        {t('projects.demo')} <Play size={17} />
+                        {t('projects.demo')} <Play size={17} aria-hidden="true" />
                       </Button>
                     )}
                     <Button
@@ -177,10 +183,13 @@ export function TechPage({ data, onViewAllTechnologies }: TechPageProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       variant="secondary"
+                      aria-label={`${t(project.title)} - ${
+                        project.liveUrl ? t('projects.code') : t('projects.repository')
+                      }`}
                       className="px-5"
                     >
                       {project.liveUrl ? t('projects.code') : t('projects.repository')}{' '}
-                      <Code2 size={17} />
+                      <Code2 size={17} aria-hidden="true" />
                     </Button>
                   </div>
                 </div>
@@ -190,12 +199,16 @@ export function TechPage({ data, onViewAllTechnologies }: TechPageProps) {
         </div>
       )}
 
-      <nav className="mt-16 flex flex-col items-center justify-between gap-6 md:flex-row">
+      <nav
+        aria-label={t('tech.navigation')}
+        className="mt-16 flex flex-col items-center justify-between gap-6 md:flex-row"
+      >
         <div className="flex flex-1 justify-start">
           {previous && (
             <a
               href={`#/tecnologia/${previous.slug}`}
-              className="cursor-pointer rounded font-semibold text-slate-900 underline transition hover:text-slate-500 focus-visible:outline focus-visible:outline-2 dark:text-white"
+              aria-label={`${t('tech.previous')} (${previous.name})`}
+              className="cursor-pointer rounded font-semibold text-slate-900 underline transition hover:text-slate-500 dark:text-white"
             >
               {t('tech.previous')}
             </a>
@@ -206,7 +219,8 @@ export function TechPage({ data, onViewAllTechnologies }: TechPageProps) {
           {next && (
             <a
               href={`#/tecnologia/${next.slug}`}
-              className="cursor-pointer rounded font-semibold text-slate-900 underline transition hover:text-slate-500 focus-visible:outline focus-visible:outline-2 dark:text-white"
+              aria-label={`${t('tech.next')} (${next.name})`}
+              className="cursor-pointer rounded font-semibold text-slate-900 underline transition hover:text-slate-500 dark:text-white"
             >
               {t('tech.next')}
             </a>

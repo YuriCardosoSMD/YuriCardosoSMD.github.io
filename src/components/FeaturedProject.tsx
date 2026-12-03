@@ -36,14 +36,16 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
               ))}
             </div>
           )}
-          <a
-            href={project.repo ?? '#'}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 font-bold underline"
-          >
-            {t('projects.repository')} <ArrowUpRight size={17} />
-          </a>
+          {project.repo && (
+            <a
+              href={project.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center gap-2 font-bold underline"
+            >
+              {t('projects.repository')} <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+          )}
         </div>
       </div>
     </article>

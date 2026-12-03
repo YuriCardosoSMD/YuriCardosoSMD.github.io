@@ -8,11 +8,12 @@ export function useDocumentMeta(page: Page, techPage?: TechPageData) {
 
   useEffect(() => {
     document.documentElement.lang = language;
+    const portfolioLabel = t('meta.portfolio');
     const title = techPage
       ? `${techPage.name} | ${profile.name}`
       : page === 'about'
-        ? `${t('about.title')} | Portfólio`
-        : `${profile.name} | Portfólio`;
+        ? `${t('about.title')} | ${portfolioLabel}`
+        : `${profile.name} | ${portfolioLabel}`;
     const description = techPage
       ? `${t('tech.whatPracticed')} ${techPage.name}.`
       : page === 'about'
@@ -25,6 +26,9 @@ export function useDocumentMeta(page: Page, techPage?: TechPageData) {
     document
       .querySelector('meta[property="og:description"]')
       ?.setAttribute('content', description);
+    document
+      .querySelector('meta[property="og:locale"]')
+      ?.setAttribute('content', language === 'en-US' ? 'en_US' : 'pt_BR');
     document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', title);
     document
       .querySelector('meta[name="twitter:description"]')

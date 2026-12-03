@@ -1,14 +1,19 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { techPages } from '../data/techPages';
 import type { Page } from '../types';
 
 export const homeAnchors = ['home', 'resumo', 'projetos', 'linguagens'] as const;
 export type HomeAnchor = (typeof homeAnchors)[number];
 
-interface RouteState {
+export interface RouteState {
   page: Page;
   section?: HomeAnchor;
   slug?: string;
+}
+
+export interface ParsedRoute {
+  route: RouteState;
+  replaceUrl?: string;
 }
 
 const LEGACY_TECH_SLUGS: Record<string, string> = {
@@ -27,56 +32,60 @@ function normalizeTechSlug(slug: string): string {
   return LEGACY_TECH_SLUGS[slug] ?? slug;
 }
 
-function resolveHashRoute(): RouteState {
-  const rawHash = window.location.hash.replace(/^#/, '');
+export function parseHashRoute(hash: string, fallbackUrl = '/'): ParsedRoute {
+  const rawHash = hash.replace(/^#/, '');
 
   if (rawHash === 'sobre') {
-    window.history.replaceState(null, '', '#/sobre');
-    return { page: 'about' };
+    return { route: { page: 'about' }, replaceUrl: '#/sobre' };
   }
 
   if (rawHash === 'projetos-html-css') {
-    window.history.replaceState(null, '', '#/tecnologia/html-css');
-    return { page: 'technology', slug: 'html-css' };
+    return {
+      route: { page: 'technology', slug: 'html-css' },
+      replaceUrl: '#/tecnologia/html-css',
+    };
   }
 
   if (rawHash.startsWith('tecnologia/')) {
     const slug = normalizeTechSlug(rawHash.slice('tecnologia/'.length));
     if (isValidTechSlug(slug)) {
-      window.history.replaceState(null, '', `#/tecnologia/${slug}`);
-      return { page: 'technology', slug };
+      return {
+        route: { page: 'technology', slug },
+        replaceUrl: `#/tecnologia/${slug}`,
+      };
     }
-    window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    return { page: 'home' };
+    return { route: { page: 'home' }, replaceUrl: fallbackUrl };
   }
 
   if (rawHash === '/sobre') {
-    return { page: 'about' };
+    return { route: { page: 'about' } };
   }
 
   if (rawHash.startsWith('/tecnologia/')) {
     const rawSlug = rawHash.slice('/tecnologia/'.length);
     const slug = normalizeTechSlug(rawSlug);
     if (isValidTechSlug(slug)) {
-      if (slug !== rawSlug) {
-        window.history.replaceState(null, '', `#/tecnologia/${slug}`);
-      }
-      return { page: 'technology', slug };
+      return {
+        route: { page: 'technology', slug },
+        replaceUrl: slug !== rawSlug ? `#/tecnologia/${slug}` : undefined,
+      };
     }
-    window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    return { page: 'home' };
+    return { route: { page: 'home' }, replaceUrl: fallbackUrl };
   }
 
   if (rawHash.startsWith('/')) {
-    window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    return { page: 'home' };
+    return { route: { page: 'home' }, replaceUrl: fallbackUrl };
   }
 
   if (isHomeAnchor(rawHash)) {
-    return { page: 'home', section: rawHash };
+    return { route: { page: 'home', section: rawHash } };
   }
 
-  return { page: 'home' };
+  return { route: { page: 'home' } };
+}
+
+function getCurrentFallbackUrl(): string {
+  return window.location.pathname + window.location.search;
 }
 
 function getScrollBehavior(): ScrollBehavior {
@@ -84,23 +93,39 @@ function getScrollBehavior(): ScrollBehavior {
 }
 
 export function useHashRoute() {
-  const [route, setRoute] = useState<RouteState>(() => resolveHashRoute());
+  const [parsed, setParsed] = useState<ParsedRoute>(() =>
+    parseHashRoute(window.location.hash, getCurrentFallbackUrl()),
+  );
+  const { route, replaceUrl } = parsed;
+  const previousPageRef = useRef<Page>(route.page);
+
+  useEffect(() => {
+    if (replaceUrl) {
+      window.history.replaceState(null, '', replaceUrl);
+    }
+  }, [replaceUrl]);
 
   useEffect(() => {
     const onHashChange = () => {
-      setRoute(resolveHashRoute());
+      setParsed(parseHashRoute(window.location.hash, getCurrentFallbackUrl()));
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
   useEffect(() => {
+    const previousPage = previousPageRef.current;
+    previousPageRef.current = route.page;
+
     if (route.page !== 'home') {
       window.scrollTo({ top: 0 });
       return;
     }
 
     if (!route.section) {
+      if (previousPage !== 'home') {
+        window.scrollTo({ top: 0 });
+      }
       return;
     }
 
@@ -108,7 +133,7 @@ export function useHashRoute() {
     window.requestAnimationFrame(() => {
       document.getElementById(sectionId)?.scrollIntoView({ behavior: getScrollBehavior() });
     });
-  }, [route.page, route.section]);
+  }, [route.page, route.section, route.slug]);
 
   const goToSection = useCallback((id: HomeAnchor) => {
     if (window.location.hash === `#${id}`) {

@@ -4,9 +4,6 @@ Portfólio pessoal bilíngue (**pt-BR** / **en-US**) com suporte a temas claro e
 
 🔗 **Acesse online:** [https://yuricardososmd.github.io](https://yuricardososmd.github.io)
 
-<!-- TODO(yuri): adicionar captura de tela atualizada do portfólio e ajustar o caminho abaixo -->
-![Preview do portfólio](./docs/preview.png)
-
 ---
 
 ## Stack utilizada
@@ -16,7 +13,8 @@ Portfólio pessoal bilíngue (**pt-BR** / **en-US**) com suporte a temas claro e
 - **Tailwind CSS v4** (`@tailwindcss/vite` + design tokens em `@theme`)
 - **lucide-react** (ícones)
 - **ESLint** (flat config com `typescript-eslint`, `react-hooks` e `react-refresh`)
-- **GitHub Pages + GitHub Actions** (deploy contínuo)
+- **Vitest + Testing Library** (testes unitários e de componentes)
+- **GitHub Pages + GitHub Actions** (CI/CD com lint, typecheck, testes e deploy)
 
 ---
 
@@ -79,6 +77,8 @@ Scripts disponíveis:
 | `npm run preview` | Serve localmente o conteúdo gerado em `dist/` |
 | `npm run lint` | Executa análise estática com ESLint |
 | `npm run typecheck` | Verifica tipos TypeScript sem emitir arquivos (`tsc --noEmit`) |
+| `npm test` | Executa a suíte de testes automatizados com Vitest |
+| `npm run test:watch` | Executa os testes em modo watch durante o desenvolvimento |
 
 ---
 
@@ -117,7 +117,5 @@ Toda texto visível na interface é tipado com `TranslationKey`, e a paridade en
 
 O deploy é automatizado via **GitHub Actions** no arquivo `.github/workflows/static.yml`:
 
-1. A cada `push` na branch `main` (ou execução manual via `workflow_dispatch`), o job configura Node.js 22 no Ubuntu.
-2. Executa `npm ci` para instalação reprodutível a partir do `package-lock.json`.
-3. Roda `npm run build` (`tsc -b && vite build`), gerando a pasta estática `./dist`.
-4. Publica o artefato `./dist` diretamente no **GitHub Pages** (`https://yuricardososmd.github.io`).
+1. Em `pull_request` ou `push` para `main` (e execuções manuais via `workflow_dispatch`), o job `verify` configura Node.js 22 no Ubuntu, executa `npm ci`, `npm run lint`, `npm run typecheck`, `npm test` e `npm run build`.
+2. Em `push` na branch `main` (ou `workflow_dispatch`), o artefato `./dist` é enviado e publicado pelo job `deploy` no **GitHub Pages** (`https://yuricardososmd.github.io`).

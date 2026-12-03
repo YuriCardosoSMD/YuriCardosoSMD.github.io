@@ -3,7 +3,8 @@ import { Button } from '../../components/ui/Button';
 import { useLanguage } from '../../i18n';
 
 export function Hero() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
+  const isEnglish = language === 'en-US';
 
   return (
     <section
@@ -31,9 +32,13 @@ export function Hero() {
           <span className="h-3 w-3 rounded-full bg-slate-300 dark:bg-slate-600" />
           <span className="h-3 w-3 rounded-full bg-slate-300 dark:bg-slate-600" />
         </div>
-        <p className="text-slate-500 dark:text-slate-400">const foco = {'{'}</p>
+        <p className="text-slate-500 dark:text-slate-400">
+          {isEnglish ? 'const focus = {' : 'const foco = {'}
+        </p>
         <p className="pl-4 text-slate-700 dark:text-slate-200">backEnd: ['TypeScript', 'Node.js'],</p>
-        <p className="pl-4 text-slate-700 dark:text-slate-200">dados: 'SQL',</p>
+        <p className="pl-4 text-slate-700 dark:text-slate-200">
+          {isEnglish ? "data: 'SQL'," : "dados: 'SQL',"}
+        </p>
         <p className="text-slate-500 dark:text-slate-400">{'}'};</p>
       </div>
 

@@ -35,3 +35,17 @@ function corrigir(){
     }
 
 }
+
+document.addEventListener("DOMContentLoaded", function () {
+    const audios = document.querySelectorAll("audio");
+
+    audios.forEach(function (audio) {
+        audio.addEventListener("play", function () {
+            audios.forEach(function (other) {
+                if (other !== audio && !other.paused) {
+                    other.pause();
+                }
+            });
+        });
+    });
+});

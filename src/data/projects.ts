@@ -1,9 +1,9 @@
 import { Code2, Database, Globe, Palette } from 'lucide-react';
-import estoqueImg from '../assets/projeto-estoque.png';
-import mandacaruImg from '../assets/projeto-mandacaru.png';
-import siteEventoImg from '../assets/site-evento.png';
-import siteJogoImg from '../assets/site-jogo.png';
-import siteQuizImg from '../assets/site-quiz.png';
+import estoqueImg from '../assets/projeto-estoque.webp';
+import mandacaruImg from '../assets/projeto-mandacaru.webp';
+import siteEventoImg from '../assets/site-evento.webp';
+import siteJogoImg from '../assets/site-jogo.webp';
+import siteQuizImg from '../assets/site-quiz.webp';
 import type { ProjectItem } from '../types';
 import { profile } from './profile';
 

@@ -5,7 +5,7 @@ import { TechnologiesSection } from './TechnologiesSection';
 
 export function Home() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <Hero />
       <AboutSummary />
       <ProjectsSection />

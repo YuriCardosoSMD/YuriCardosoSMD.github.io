@@ -14,7 +14,7 @@ export function CredentialCard({ item, icon: Icon, mutedProvider = false }: Cred
 
   const content = (
     <>
-      <Icon className="shrink-0 text-slate-900 dark:text-white" />
+      <Icon className="shrink-0 text-slate-900 dark:text-white" aria-hidden="true" />
       <div>
         <p className="font-semibold text-slate-900 dark:text-white">{t(item.name)}</p>
         <p

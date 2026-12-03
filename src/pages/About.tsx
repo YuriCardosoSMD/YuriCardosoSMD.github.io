@@ -15,7 +15,7 @@ export function About() {
   const { t } = useLanguage();
 
   return (
-    <main className="mx-auto max-w-7xl px-6 py-20">
+    <main id="main-content" tabIndex={-1} className="mx-auto max-w-7xl px-6 py-20">
       <SectionTitle title={t('about.title')} as="h1" />
       <Button href={profile.resumeUrl} download className="mx-auto mt-8 flex w-fit">
         {t('resume.download')}
@@ -24,7 +24,7 @@ export function About() {
       <div className="mt-12 grid gap-8 md:grid-cols-2">
         <Card className="p-8 md:col-span-2">
           <h2 className="flex items-center gap-3 text-2xl font-bold text-slate-900 dark:text-white">
-            <Users /> {t('about.profile')}
+            <Users aria-hidden="true" /> {t('about.profile')}
           </h2>
           <p className="mt-5 text-base leading-8 text-slate-700 dark:text-slate-200">
             {t('about.profileText')}
@@ -33,7 +33,7 @@ export function About() {
 
         <Card className="p-8">
           <h2 className="flex items-center gap-3 text-2xl font-bold text-slate-900 dark:text-white">
-            <Globe /> {t('about.languages')}
+            <Globe aria-hidden="true" /> {t('about.languages')}
           </h2>
           <ul className="mt-5 space-y-3 text-base text-slate-700 dark:text-slate-200">
             <li>
@@ -50,12 +50,12 @@ export function About() {
 
         <Card className="p-8">
           <h2 className="flex items-center gap-3 text-2xl font-bold text-slate-900 dark:text-white">
-            <Mail /> {t('about.contact')}
+            <Mail aria-hidden="true" /> {t('about.contact')}
           </h2>
           <p className="mt-5 text-base text-slate-700 dark:text-slate-200">
             <strong>{t('about.location')}:</strong> {profile.city}
             <br />
-            <strong>E-mail:</strong>{' '}
+            <strong>{t('social.email')}:</strong>{' '}
             <a href={`mailto:${profile.email}`} className="hover:underline">
               {profile.email}
             </a>
@@ -68,7 +68,10 @@ export function About() {
         <div className="relative mt-10 space-y-8 border-l-2 border-slate-300 pl-6 dark:border-slate-800 sm:pl-10">
           {experiences.map(({ key, company }) => (
             <Card key={key} className="relative p-6 sm:p-8">
-              <span className="absolute -left-[2.05rem] top-8 h-4 w-4 rounded-full border-4 border-page bg-slate-900 dark:-left-[2.55rem] dark:border-slate-950 dark:bg-white" />
+              <span
+                aria-hidden="true"
+                className="absolute -left-[2.05rem] top-8 h-4 w-4 rounded-full border-4 border-page bg-slate-900 sm:-left-[2.55rem] dark:border-slate-950 dark:bg-white"
+              />
               <div className="flex flex-col justify-between gap-3 sm:flex-row">
                 <div>
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white">
@@ -93,7 +96,7 @@ export function About() {
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {education.map(({ key, institution }) => (
             <Card key={key} className="p-8">
-              <GraduationCap className="text-slate-900 dark:text-white" />
+              <GraduationCap className="text-slate-900 dark:text-white" aria-hidden="true" />
               <span className="mt-4 inline-block text-sm font-semibold text-slate-700 dark:text-slate-300">
                 {t(`education.${key}.period`)}
               </span>
@@ -114,9 +117,9 @@ export function About() {
         <div className="mt-6 space-y-10">
           {certificateGroups.map(({ key, items }) => (
             <div key={key}>
-              <p className="text-xl font-bold text-slate-900 dark:text-white">
+              <h4 className="text-xl font-bold text-slate-900 dark:text-white">
                 {t(`certificate.${key}`)}
-              </p>
+              </h4>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 {items.map((item) => (
                   <CredentialCard key={item.key} item={item} icon={Award} />
@@ -137,7 +140,7 @@ export function About() {
       </section>
 
       <Button href="#home" className="mx-auto mt-16 flex w-fit">
-        <ArrowLeft size={18} /> {t('about.back')}
+        <ArrowLeft size={18} aria-hidden="true" /> {t('about.back')}
       </Button>
     </main>
   );

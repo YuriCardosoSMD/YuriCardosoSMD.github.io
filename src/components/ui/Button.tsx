@@ -36,7 +36,7 @@ const sizeStyles: Record<ButtonSize, string> = {
 
 export function Button(props: ButtonProps) {
   const { variant = 'primary', size = 'md', className = '', children } = props;
-  const classes = `inline-flex cursor-pointer items-center gap-2 rounded-xl transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${variantStyles[variant]} ${sizeStyles[size]} ${className}`.trim();
+  const classes = `inline-flex cursor-pointer items-center gap-2 rounded-xl transition ${variantStyles[variant]} ${sizeStyles[size]} ${className}`.trim();
 
   if (typeof props.href === 'string') {
     const {

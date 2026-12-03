@@ -13,5 +13,5 @@ menu.onclick = () => {
 
 window.onscroll = () => {
     menu.classList.remove('bx-x');
-    navlist.classList('open');
+    navlist.classList.remove('open');
 }
